@@ -1,23 +1,41 @@
-import { fetchUtils } from "react-admin";
-import { stringify } from "query-string";
+import { fetchUtils, HttpError } from "react-admin";
+import type { CreateResult, DataProvider } from "react-admin";
 
-const apiUrl = "https://my.api.com/";
+const apiUrl = "https://my.api.com";
 const httpClient = fetchUtils.fetchJson;
 
-export default {
+const parseTotal = (headers: Headers) => {
+  const contentRange = headers.get("content-range");
+  if (!contentRange) {
+    throw new HttpError(
+      "The Content-Range header is missing in the HTTP Response. The simple REST data provider expects responses for lists of resources to contain this header with the total number of results to build the pagination.",
+      500,
+    );
+  }
+  const total = parseInt(contentRange.split("/").pop() ?? "", 10);
+  if (Number.isNaN(total)) {
+    throw new HttpError(
+      `The Content-Range header "${contentRange}" does not contain a numeric total.`,
+      500,
+    );
+  }
+  return total;
+};
+
+const dataProvider: DataProvider = {
   getList: (resource, params) => {
-    const { page, perPage } = params.pagination;
-    const { field, order } = params.sort;
+    const { page, perPage } = params.pagination ?? { page: 1, perPage: 25 };
+    const { field, order } = params.sort ?? { field: "id", order: "ASC" };
     const query = {
       sort: JSON.stringify([field, order]),
       range: JSON.stringify([(page - 1) * perPage, page * perPage - 1]),
-      filter: JSON.stringify(params.filter),
+      filter: JSON.stringify(params.filter ?? {}),
     };
-    const url = `${apiUrl}/${resource}?${stringify(query)}`;
+    const url = `${apiUrl}/${resource}?${new URLSearchParams(query).toString()}`;
 
     return httpClient(url).then(({ headers, json }) => ({
       data: json,
-      total: parseInt(headers.get("content-range").split("/").pop(), 10),
+      total: parseTotal(headers),
     }));
   },
 
@@ -30,7 +48,7 @@ export default {
     const query = {
       filter: JSON.stringify({ id: params.ids }),
     };
-    const url = `${apiUrl}/${resource}?${stringify(query)}`;
+    const url = `${apiUrl}/${resource}?${new URLSearchParams(query).toString()}`;
     return httpClient(url).then(({ json }) => ({ data: json }));
   },
 
@@ -45,11 +63,11 @@ export default {
         [params.target]: params.id,
       }),
     };
-    const url = `${apiUrl}/${resource}?${stringify(query)}`;
+    const url = `${apiUrl}/${resource}?${new URLSearchParams(query).toString()}`;
 
     return httpClient(url).then(({ headers, json }) => ({
       data: json,
-      total: parseInt(headers.get("content-range").split("/").pop(), 10),
+      total: parseTotal(headers),
     }));
   },
 
@@ -63,10 +81,10 @@ export default {
     const query = {
       filter: JSON.stringify({ id: params.ids }),
     };
-    return httpClient(`${apiUrl}/${resource}?${stringify(query)}`, {
+    return httpClient(`${apiUrl}/${resource}?${new URLSearchParams(query).toString()}`, {
       method: "PUT",
       body: JSON.stringify(params.data),
-    }).then(({ json }) => ({ data: json }));
+    }).then(() => ({ data: params.ids }));
   },
 
   create: (resource, params) =>
@@ -74,7 +92,7 @@ export default {
       method: "POST",
       body: JSON.stringify(params.data),
     }).then(({ json }) => ({
-      data: { ...params.data, id: json.id },
+      data: { ...params.data, id: json.id } as CreateResult["data"],
     })),
 
   delete: (resource, params) =>
@@ -86,9 +104,10 @@ export default {
     const query = {
       filter: JSON.stringify({ id: params.ids }),
     };
-    return httpClient(`${apiUrl}/${resource}?${stringify(query)}`, {
+    return httpClient(`${apiUrl}/${resource}?${new URLSearchParams(query).toString()}`, {
       method: "DELETE",
-      body: JSON.stringify(params.data),
-    }).then(({ json }) => ({ data: json }));
+    }).then(() => ({ data: params.ids }));
   },
 };
+
+export default dataProvider;

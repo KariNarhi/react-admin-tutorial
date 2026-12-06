@@ -1,0 +1,39 @@
+{
+  "latestPosts": "Viimeisimmät postaukset",
+  "manageThePostsAndUsersFromThe": "Hallitse JSONPlaceholder-rajapinnan postauksia ja käyttäjiä. Alla olevat luvut luetaan suoraan siitä.",
+  "nameCountPosts_one": "{{name}}: {{count}} postaus",
+  "nameCountPosts_other": "{{name}}: {{count}} postausta",
+  "post": "Postaus",
+  "posts": "Postaukset",
+  "postsByUser": "Postaukset käyttäjittäin",
+  "postsPerUser": "Postauksia käyttäjää kohden",
+  "resources": {
+    "posts": {
+      "fields": {
+        "body": "Sisältö",
+        "id": "Id",
+        "q": "Haku",
+        "title": "Otsikko",
+        "userId": "Käyttäjä"
+      },
+      "name_one": "Postaus",
+      "name_other": "Postaukset"
+    },
+    "users": {
+      "fields": {
+        "company": {
+          "name": "Yrityksen nimi"
+        },
+        "email": "Sähköposti",
+        "id": "Id",
+        "name": "Nimi",
+        "phone": "Puhelin",
+        "website": "Verkkosivu"
+      },
+      "name_one": "Käyttäjä",
+      "name_other": "Käyttäjät"
+    }
+  },
+  "users": "Käyttäjät",
+  "welcomeToTheAdministration": "Tervetuloa hallintapaneeliin"
+}

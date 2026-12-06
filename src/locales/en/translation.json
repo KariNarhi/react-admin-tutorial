@@ -1,0 +1,39 @@
+{
+  "latestPosts": "Latest posts",
+  "manageThePostsAndUsersFromThe": "Manage the posts and users from the JSONPlaceholder API. The numbers below are read live from it.",
+  "nameCountPosts_one": "{{name}}: {{count}} post",
+  "nameCountPosts_other": "{{name}}: {{count}} posts",
+  "post": "Post",
+  "posts": "Posts",
+  "postsByUser": "Posts by user",
+  "postsPerUser": "Posts per user",
+  "resources": {
+    "posts": {
+      "fields": {
+        "body": "Body",
+        "id": "Id",
+        "q": "Search",
+        "title": "Title",
+        "userId": "User"
+      },
+      "name_one": "Post",
+      "name_other": "Posts"
+    },
+    "users": {
+      "fields": {
+        "company": {
+          "name": "Company name"
+        },
+        "email": "Email",
+        "id": "Id",
+        "name": "Name",
+        "phone": "Phone",
+        "website": "Website"
+      },
+      "name_one": "User",
+      "name_other": "Users"
+    }
+  },
+  "users": "Users",
+  "welcomeToTheAdministration": "Welcome to the administration"
+}

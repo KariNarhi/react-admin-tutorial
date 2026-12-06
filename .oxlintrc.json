@@ -1,0 +1,43 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": [
+    "react",
+    "vitest",
+    "import",
+    "typescript"
+  ],
+  "categories": {
+    "correctness": "error"
+  },
+  "rules": {
+    "react/rules-of-hooks": "warn",
+    "react/exhaustive-deps": "warn",
+    "react/only-export-components": "warn",
+    "typescript/no-deprecated": "warn",
+    "typescript/no-floating-promises": "error",
+    "typescript/no-misused-promises": "error"
+  },
+  "env": {
+    "browser": true,
+    "es2024": true
+  },
+  "ignorePatterns": [
+    "dist",
+    "coverage",
+    "vitest-report",
+    "playwright-report",
+    "test-results",
+    ".vitest"
+  ],
+  "overrides": [
+    {
+      "files": [
+        "src/test/**",
+        "**/*.test.tsx"
+      ],
+      "rules": {
+        "react/only-export-components": "off"
+      }
+    }
+  ]
+}
